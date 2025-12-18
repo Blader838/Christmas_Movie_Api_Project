@@ -1,3 +1,12 @@
+// Head of the app, the brain behind it all
+// node server.js begins the server and requires it to use various modules for their specific purposes
+// Helmet is for security purposes, CORS allows access on webpage, Express allows data parsing
+// Allows usage of EJS for viewing pages
+// sets API related routes to /api
+// Also defines what the different web page routes will be, from / alone for the main page, to /movies to receive data via dao files and utilize ejs
+// /add-actor is used for the page to post a new actor to the database
+// also handles 404 errors
+// chills on standard port of 3000
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
@@ -23,11 +32,15 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
+
+// EJS for viewing pages
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+// for API, 3000/api
 app.use('/api', require('./routes/router'));
 
+// for webpage
 app.get('/', (req, res) => res.render('pages/index'));
 
 app.get('/movies', (req, res) => {
@@ -65,6 +78,7 @@ app.get('/producer/:id', (req, res) => {
 app.get('/add-actor', (req, res) => res.render('pages/add-actor'));
 app.post('/api/actors', (req, res) => actorDao.create(req, res));
 
+// error 404
 app.use((req, res) => res.status(404).render('pages/404'));
 
 const PORT = 3000;

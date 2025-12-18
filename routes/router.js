@@ -1,3 +1,7 @@
+// The main api router
+// express is used to group specific route stogether
+// /api routes link directly to the table
+// organizes the api endpoints
 const express = require('express');
 const router = express.Router();
 

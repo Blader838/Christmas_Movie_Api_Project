@@ -5,6 +5,7 @@ const daoCommon = require('../common/daoCommon');
 const producerDao = {
   ...daoCommon,
 
+  // Returns movies a specific producer produced
   moviesByProducer: (res, id) => {
     con.execute(
       `SELECT * FROM program WHERE producer_id = ? ORDER BY title`,
@@ -13,6 +14,7 @@ const producerDao = {
     );
   },
 
+  // searches for producers by name
   findByName: (res, name) => {
     con.execute(
       `SELECT * FROM producer WHERE name LIKE ?`,

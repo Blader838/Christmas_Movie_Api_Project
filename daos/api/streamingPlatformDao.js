@@ -5,6 +5,7 @@ const daoCommon = require('../common/daoCommon');
 const streamingPlatformDao = {
   ...daoCommon,
 
+  // Returns movies on a specific streaming platform
   moviesOnPlatform: (res, id) => {
     con.execute(
       `SELECT p.* FROM program p
@@ -15,6 +16,7 @@ const streamingPlatformDao = {
     );
   },
 
+  // searches streaming platforms for specific name
   findByName: (res, name) => {
     con.execute(
       `SELECT * FROM streaming_platform WHERE name LIKE ?`,

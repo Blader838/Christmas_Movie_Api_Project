@@ -7,6 +7,8 @@ router.use((req, res, next) => {
   next();
 });
 
+// GET /api/programs
+// Shows all movies/programs in api
 router.get(['/', ''], (req, res) => {
   programDao.getAllWithDetails((err, rows) => {
     if (err) return res.status(500).json({ error: err.message });
@@ -14,6 +16,8 @@ router.get(['/', ''], (req, res) => {
   });
 });
 
+// GET /api/programs/id
+// Gives full details for individual movie
 router.get('/:id', (req, res) => {
   programDao.getByIdWithDetails(req.params.id, (err, rows) => {
     if (err || rows.length === 0) return res.status(404).json({ error: 'Not found' });
@@ -21,6 +25,8 @@ router.get('/:id', (req, res) => {
   });
 });
 
+// GET /api/programs/producer/id
+// Gives movies with specific producer_id
 router.get('/producer/:id', (req, res) => {
   programDao.findByProducer(req.params.id, (err, rows) => {
     if (err) return res.status(500).json({ error: err.message });

@@ -1,3 +1,4 @@
+/* Common Christmas Colors for background, buttons */
 body {
   background: linear-gradient(135deg, #8B0000, #006400);
   min-height: 100vh;
@@ -14,6 +15,7 @@ body {
   color: white !important;
 }
 
+/* Standard black and white for readability */
 .card {
   background: rgba(255,255,255,0.95);
   color: #000;

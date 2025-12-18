@@ -1,5 +1,5 @@
 DROP DATABASE IF EXISTS christmas_movies;
-CREATE DATABASE christmas_movies
+CREATE DATABASE christmas_movies;
 USE christmas_movies;
 
 -- producer

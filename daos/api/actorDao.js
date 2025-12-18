@@ -5,6 +5,7 @@ const daoCommon = require('../common/daoCommon');
 const actorDao = {
   ...daoCommon,
 
+  // Find actor(s) in a specific program using actor_to_program table
   findByProgram: (res, programId) => {
     con.execute(
       `SELECT a.* FROM actor a
@@ -14,7 +15,8 @@ const actorDao = {
       (err, rows) => queryAction(res, err, rows)
     );
   },
-
+  
+  // Find actor based on last name
   findByLastName: (res, name) => {
     con.execute(
       `SELECT * FROM actor WHERE last_name LIKE ?`,
@@ -23,6 +25,7 @@ const actorDao = {
     );
   },
 
+  // Create new actor in the database
   create: (req, res) => {
     const { first_name, last_name } = req.body;
     if (!first_name || !last_name) {

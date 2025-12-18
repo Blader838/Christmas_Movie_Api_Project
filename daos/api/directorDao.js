@@ -5,6 +5,7 @@ const daoCommon = require('../common/daoCommon');
 const directorDao = {
   ...daoCommon,
 
+  // Returns movies/programs a specific director worked on using director_to_program table
   moviesByDirector: (res, id) => {
     con.execute(
       `SELECT p.* FROM program p
@@ -15,6 +16,7 @@ const directorDao = {
     );
   },
 
+  // Finds director by name
   findByName: (res, name) => {
     con.execute(
       `SELECT * FROM director WHERE name LIKE ?`,

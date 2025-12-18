@@ -1,5 +1,6 @@
 const con = require('../../config/dbconfig');
 
+// Shows all movies with all details from data
 const programDao = {
   getAllWithDetails: (callback) => {
     con.execute(`
@@ -22,6 +23,7 @@ const programDao = {
     `, (err, rows) => callback(err, rows));
   },
 
+  // Similar to above but for singular movie
   getByIdWithDetails: (id, callback) => {
     con.execute(`
       SELECT 
@@ -43,6 +45,7 @@ const programDao = {
     `, [id], (err, rows) => callback(err, rows));
   },
 
+  // shows movies made by specific producer
   findByProducer: (id, callback) => {
     con.execute(
       `SELECT p.* FROM program p WHERE p.producer_id = ? ORDER BY p.title`,

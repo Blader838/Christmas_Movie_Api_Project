@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const actorDao = require('../../daos/api/actorDao');
+const con = require('../../config/dbconfig');
 
 // GET /api/actors
 router.get('/', (req, res) => actorDao.findAll(res, 'actor'));
